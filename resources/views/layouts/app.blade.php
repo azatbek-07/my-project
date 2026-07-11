@@ -23,35 +23,64 @@
 </head>
 
 <body class="font-sans">
-    <!-- Navigation -->
-    <nav class="bg-white shadow-lg fixed w-full z-50">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="flex justify-between items-center h-16">
-                <a href="/" class="flex items-center space-x-2 text-2xl font-bold text-secondary">
-                    <i class="fas fa-dumbbell text-primary text-3xl"></i>
-                    <span>Fit<span class="text-primary">Life</span></span>
+   <!-- Navigation -->
+<nav class="bg-white shadow-lg fixed w-full z-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between items-center h-16">
+
+            <a href="{{ route('home') }}" class="flex items-center space-x-2 text-2xl font-bold text-secondary">
+                <i class="fas fa-dumbbell text-primary text-3xl"></i>
+                <span>Fit<span class="text-primary">Life</span></span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-8">
+
+                <a href="{{ route('home') }}"
+                    class="{{ request()->routeIs('home') ? 'text-primary font-semibold border-b-2 border-primary pb-1' : 'text-gray-700 hover:text-primary font-semibold transition duration-300' }}">
+                    Bosh sahifa
                 </a>
 
-                <div class="hidden md:flex space-x-8">
-                    <a href="/" class="text-gray-700 hover:text-primary font-semibold transition duration-300">Bosh
-                        sahifa</a>
-                    <a href="/about" class="text-primary font-semibold border-b-2 border-primary pb-1">Biz haqimizda</a>
-                    <a href="/contact"
-                        class="text-gray-700 hover:text-primary font-semibold transition duration-300">Aloqa</a>
-                </div>
+                <a href="{{ route('about') }}"
+                    class="{{ request()->routeIs('about') ? 'text-primary font-semibold border-b-2 border-primary pb-1' : 'text-gray-700 hover:text-primary font-semibold transition duration-300' }}">
+                    Biz haqimizda
+                </a>
 
-                <button id="menuBtn" class="md:hidden text-secondary text-2xl">
-                    <i class="fas fa-bars"></i>
-                </button>
+                <a href="{{ route('contact') }}"
+                    class="{{ request()->routeIs('contact') ? 'text-primary font-semibold border-b-2 border-primary pb-1' : 'text-gray-700 hover:text-primary font-semibold transition duration-300' }}">
+                    Aloqa
+                </a>
+
             </div>
 
-            <div id="mobileMenu" class="hidden md:hidden pb-4">
-                <a href="/" class="block py-2 text-gray-700 hover:text-primary font-semibold">Bosh sahifa</a>
-                <a href="/about" class="block py-2 text-primary font-semibold">Biz haqimizda</a>
-                <a href="/contact" class="block py-2 text-gray-700 hover:text-primary font-semibold">Aloqa</a>
-            </div>
+            <!-- Mobile Button -->
+            <button id="menuBtn" class="md:hidden text-secondary text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+
         </div>
-    </nav>
+
+        <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden pb-4">
+
+            <a href="{{ route('home') }}"
+                class="block py-2 {{ request()->routeIs('home') ? 'text-primary font-semibold' : 'text-gray-700 hover:text-primary font-semibold' }}">
+                Bosh sahifa
+            </a>
+
+            <a href="{{ route('about') }}"
+                class="block py-2 {{ request()->routeIs('about') ? 'text-primary font-semibold' : 'text-gray-700 hover:text-primary font-semibold' }}">
+                Biz haqimizda
+            </a>
+
+            <a href="{{ route('contact') }}"
+                class="block py-2 {{ request()->routeIs('contact') ? 'text-primary font-semibold' : 'text-gray-700 hover:text-primary font-semibold' }}">
+                Aloqa
+            </a>
+
+        </div>
+    </div>
+</nav>
 
 
     <main>
