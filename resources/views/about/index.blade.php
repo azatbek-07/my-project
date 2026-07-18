@@ -53,75 +53,65 @@
     <!-- Team Section -->
     <section class="py-20 bg-gray-50">
         <div class="max-w-7xl mx-auto px-4">
+
             <div class="text-center mb-16">
-                <h2 class="text-4xl font-bold text-secondary mb-4">Bizning <span class="text-primary">Jamoa</span></h2>
-                <p class="text-gray-600 text-lg">Sizga yordam berishga tayyor professional trenerlar</p>
+                <h2 class="text-4xl font-bold text-secondary mb-4">
+                    Bizning <span class="text-primary">Jamoa</span>
+                </h2>
+
+                <p class="text-gray-600 text-lg">
+                    Sizga yordam berishga tayyor professional trenerlar
+                </p>
             </div>
+
+
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300">
-                    <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?ixlib=rb-1.2.1&auto=format&fit=crop&w=634&q=80"
-                        alt="Trener" class="w-full h-64 object-cover">
-                    <div class="p-6 text-center">
-                        <h3 class="text-xl font-bold text-secondary">Alisher Karimov</h3>
-                        <p class="text-primary font-semibold mb-2">Bosh trener</p>
-                        <p class="text-gray-500 text-sm mb-4">8 yillik tajriba</p>
-                        <div class="flex justify-center space-x-4">
-                            <a href="#" class="text-gray-400 hover:text-primary transition duration-300"><i
-                                    class="fab fa-instagram text-xl"></i></a>
-                            <a href="#" class="text-gray-400 hover:text-primary transition duration-300"><i
-                                    class="fab fa-telegram-plane text-xl"></i></a>
-                        </div>
-                    </div>
-                </div>
 
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300">
-                    <img src="https://images.unsplash.com/photo-1549060279-7e168fcee0c2?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
-                        alt="Trener" class="w-full h-64 object-cover">
-                    <div class="p-6 text-center">
-                        <h3 class="text-xl font-bold text-secondary">Sevara Rahimova</h3>
-                        <p class="text-primary font-semibold mb-2">Yoga instruktori</p>
-                        <p class="text-gray-500 text-sm mb-4">5 yillik tajriba</p>
-                        <div class="flex justify-center space-x-4">
-                            <a href="#" class="text-gray-400 hover:text-primary transition duration-300"><i
-                                    class="fab fa-instagram text-xl"></i></a>
-                            <a href="#" class="text-gray-400 hover:text-primary transition duration-300"><i
-                                    class="fab fa-telegram-plane text-xl"></i></a>
-                        </div>
-                    </div>
-                </div>
+                @foreach ($team as $member)
 
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300">
-                    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
-                        alt="Trener" class="w-full h-64 object-cover">
-                    <div class="p-6 text-center">
-                        <h3 class="text-xl font-bold text-secondary">Jasur Usmonov</h3>
-                        <p class="text-primary font-semibold mb-2">Fitnes trener</p>
-                        <p class="text-gray-500 text-sm mb-4">6 yillik tajriba</p>
-                        <div class="flex justify-center space-x-4">
-                            <a href="#" class="text-gray-400 hover:text-primary transition duration-300"><i
-                                    class="fab fa-instagram text-xl"></i></a>
-                            <a href="#" class="text-gray-400 hover:text-primary transition duration-300"><i
-                                    class="fab fa-telegram-plane text-xl"></i></a>
-                        </div>
-                    </div>
-                </div>
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden
+                                    hover:shadow-2xl transition duration-300">
 
-                <div class="bg-white rounded-2xl shadow-lg overflow-hidden hover:shadow-2xl transition duration-300">
-                    <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
-                        alt="Trener" class="w-full h-64 object-cover">
-                    <div class="p-6 text-center">
-                        <h3 class="text-xl font-bold text-secondary">Dilnoza Akbarova</h3>
-                        <p class="text-primary font-semibold mb-2">Dietolog</p>
-                        <p class="text-gray-500 text-sm mb-4">7 yillik tajriba</p>
-                        <div class="flex justify-center space-x-4">
-                            <a href="#" class="text-gray-400 hover:text-primary transition duration-300"><i
-                                    class="fab fa-instagram text-xl"></i></a>
-                            <a href="#" class="text-gray-400 hover:text-primary transition duration-300"><i
-                                    class="fab fa-telegram-plane text-xl"></i></a>
+                        <img src="{{ $member['image'] }}" alt="{{ $member['name'] }}" class="w-full h-64 object-cover">
+
+                        <div class="p-6 text-center">
+
+                            <h3 class="text-xl font-bold text-secondary">
+                                {{ $member['name'] }}
+                            </h3>
+
+                            <p class="text-primary font-semibold mb-2">
+                                {{ $member['position'] }}
+                            </p>
+
+                            <p class="text-gray-500 text-sm mb-4">
+                                {{ $member['experience'] }}
+                            </p>
+
+                            <div class="flex justify-center space-x-4">
+
+                                <a href="#" class="text-gray-400 hover:text-primary transition duration-300">
+
+                                    <i class="fab fa-instagram text-xl"></i>
+
+                                </a>
+
+                                <a href="#" class="text-gray-400 hover:text-primary transition duration-300">
+
+                                    <i class="fab fa-telegram-plane text-xl"></i>
+
+                                </a>
+
+                            </div>
+
                         </div>
+
                     </div>
-                </div>
+
+                @endforeach
+
             </div>
+
         </div>
     </section>
 
