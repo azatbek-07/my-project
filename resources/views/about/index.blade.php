@@ -70,36 +70,32 @@
                 @foreach ($team as $member)
 
                     <div class="bg-white rounded-2xl shadow-lg overflow-hidden
-                                    hover:shadow-2xl transition duration-300">
+                        hover:shadow-2xl transition duration-300">
 
-                        <img src="{{ $member['image'] }}" alt="{{ $member['name'] }}" class="w-full h-64 object-cover">
+                        <img src="{{ $member->image }}" alt="{{ $member->name }}" class="w-full h-64 object-cover">
 
                         <div class="p-6 text-center">
 
                             <h3 class="text-xl font-bold text-secondary">
-                                {{ $member['name'] }}
+                                {{ $member->name }}
                             </h3>
 
                             <p class="text-primary font-semibold mb-2">
-                                {{ $member['position'] }}
+                                {{ $member->position }}
                             </p>
 
                             <p class="text-gray-500 text-sm mb-4">
-                                {{ $member['experience'] }}
+                                {{ $member->experience }}
                             </p>
 
                             <div class="flex justify-center space-x-4">
 
                                 <a href="#" class="text-gray-400 hover:text-primary transition duration-300">
-
                                     <i class="fab fa-instagram text-xl"></i>
-
                                 </a>
 
                                 <a href="#" class="text-gray-400 hover:text-primary transition duration-300">
-
                                     <i class="fab fa-telegram-plane text-xl"></i>
-
                                 </a>
 
                             </div>
