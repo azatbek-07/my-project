@@ -29,4 +29,12 @@ Route::middleware('auth')->group(function () {
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::get('/trainers', [TrainerController::class, 'show'])->name('trainers');
+
+    Route::get('/trainers/create', [TrainerController::class, 'create'])->name('trainers.create');
+    Route::post('/trainers', [TrainerController::class, 'store'])->name('trainers.store');
+
+    Route::get('/trainers/{id}/edit', [TrainerController::class, 'edit'])->name('trainers.edit');
+    Route::put('/trainers/{id}', [TrainerController::class, 'update'])->name('trainers.update');
+    
+    Route::delete('/trainers/{id}', [TrainerController::class, 'destroy'])->name('trainers.destroy');
 });
