@@ -6,5 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class Team extends Model
 {
-    //
+
+    protected $fillable = [
+        'name',
+        'position',
+        'experience',
+        'image',
+    ];
 }

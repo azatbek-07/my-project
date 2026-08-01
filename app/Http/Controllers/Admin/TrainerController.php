@@ -10,14 +10,11 @@ class TrainerController extends Controller
 {
     public function index()
     {
-        return view('admin.trainers.index');
-    }
-
-    public function show()
-    {
         $team = Team::all();
         return view('admin.trainers.index', ['team' => $team]);
     }
+
+    
 
     public function create()
     {
@@ -29,6 +26,7 @@ class TrainerController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'position' => 'required|string|max:255',
+            'experience' => 'required|string|max:255',
             'image' => 'required|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
@@ -37,11 +35,13 @@ class TrainerController extends Controller
         Team::create([
             'name' => $validated['name'],
             'position' => $validated['position'],
+            'experience' => $validated['experience'] ?? null,
             'image' => $imagePath,
         ]);
 
         return redirect()->route('admin.trainers')->with('success', 'Trener muvaffaqiyatli qo\'shildi.');
     }
+
 
     public function edit($id)
     {
