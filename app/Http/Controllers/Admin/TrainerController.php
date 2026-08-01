@@ -14,7 +14,7 @@ class TrainerController extends Controller
         return view('admin.trainers.index', ['team' => $team]);
     }
 
-    
+
 
     public function create()
     {
@@ -56,6 +56,7 @@ class TrainerController extends Controller
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'position' => 'required|string|max:255',
+            'experience' => 'required|string|max:255',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
@@ -66,9 +67,12 @@ class TrainerController extends Controller
 
         $trainer->name = $validated['name'];
         $trainer->position = $validated['position'];
+        $trainer->experience = $validated['experience'];
+
         $trainer->save();
 
-        return redirect()->route('admin.trainers')->with('success', 'Trener muvaffaqiyatli yangilandi.');
+        return redirect()->route('admin.trainers')
+            ->with('success', 'Trener muvaffaqiyatli yangilandi.');
     }
 
     public function destroy($id)
