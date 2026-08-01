@@ -70,9 +70,11 @@
                 @foreach ($team as $member)
 
                     <div class="bg-white rounded-2xl shadow-lg overflow-hidden
-                        hover:shadow-2xl transition duration-300">
+                                hover:shadow-2xl transition duration-300">
 
-                        <img src="{{ $member->image }}" alt="{{ $member->name }}" class="w-full h-64 object-cover">
+                        <img src="{{ filter_var($member->image, FILTER_VALIDATE_URL) ? $member->image : asset('storage/' . $member->image) }}"
+                            alt="{{ $member->name }}" class="w-full h-64 object-cover">
+
 
                         <div class="p-6 text-center">
 

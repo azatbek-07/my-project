@@ -14,6 +14,12 @@ class TrainerController extends Controller
         return view('admin.trainers.index', ['team' => $team]);
     }
 
+    public function show($id)
+    {
+        $trainer = Team::findOrFail($id);
+        return view('admin.trainers.show', compact('trainer'));
+    }
+
 
 
     public function create()

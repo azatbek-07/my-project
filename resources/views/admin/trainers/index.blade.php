@@ -80,7 +80,7 @@
                                     <td class="py-4 px-6">
                                         <div class="flex justify-center space-x-2">
                                             <!-- Ko'rish -->
-                                            <a href=""
+                                            <a href="{{ route('admin.trainers.show', $member->id) }}"
                                                 class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center hover:bg-blue-500 hover:text-white transition duration-300"
                                                 title="Ko'rish">
                                                 <i class="fas fa-eye text-blue-500 text-sm"></i>

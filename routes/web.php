@@ -28,7 +28,9 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
+
     Route::get('/trainers', [TrainerController::class, 'index'])->name('trainers');
+    Route::get('/trainers/{id}', [TrainerController::class, 'show'])->name('trainers.show');
 
     Route::get('/trainers/create', [TrainerController::class, 'create'])->name('trainers.create');
     Route::post('/trainers', [TrainerController::class, 'store'])->name('trainers.store');
